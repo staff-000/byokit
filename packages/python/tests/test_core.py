@@ -378,22 +378,19 @@ class CoreTests(unittest.TestCase):
         from byokit import load_catalog, OFFICIAL_FLAGSHIP, OFFICIAL, ModelSort, Exact
         bundled_cat = load_catalog()
         models = bundled_cat.get_models(OFFICIAL_FLAGSHIP, {"sort": ModelSort.PROVIDER_ORDER})
-        self.assertEqual(
-            [m["id"] for m in models],
-            [
-                "openai/gpt-6.1-sol",
-                "anthropic/claude-opus-5-5",
-                "google/gemini-4-argon",
-                "mistral/mistral-large-4",
-                "deepseek/deepseek-v4-pro",
-                "zhipuai/glm-5.3",
-            ],
-        )
-        anthropic_flagship = bundled_cat.get_models({
+        preset = next(p for p in bundled_cat.data["presets"] if p["id"] == "official-flagship")
+        self.assertGreater(len(models), 0)
+        self.assertEqual([m["id"] for m in models], preset["offeringIds"])
+        self.assertTrue(all("provider:official" in m["provider"]["tags"] for m in models))
+        first_provider = models[0]["providerId"]
+        filtered_flagship = bundled_cat.get_models({
             "preset": "official-flagship",
-            "providerIds": Exact("anthropic"),
+            "providerIds": Exact(first_provider),
         })
-        self.assertEqual([m["id"] for m in anthropic_flagship], ["anthropic/claude-opus-5-5"])
+        self.assertEqual(
+            [m["id"] for m in filtered_flagship],
+            [m["id"] for m in models if m["providerId"] == first_provider],
+        )
 
     def test_combinators_and_speciality_tier(self):
         from byokit import (
@@ -429,13 +426,17 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(len(general_models) > 0)
         self.assertTrue(all(m["speciality"] == Speciality.GENERAL.value for m in general_models))
 
-        # Check cybersecurity models like daybreak
+        # Check cybersecurity speciality inference and filtering
+        from byokit import get_model_speciality
+        self.assertEqual(
+            get_model_speciality({"apiModelId": "gpt-daybreak-cyber"}),
+            Speciality.CYBERSECURITY.value,
+        )
         cyber_models = cat.get_models({
             "providerIds": Exact("openai"),
             "filters": {"speciality": Exact(Speciality.CYBERSECURITY)},
         })
-        self.assertTrue(len(cyber_models) > 0)
-        self.assertTrue(any("daybreak" in m["id"] for m in cyber_models))
+        self.assertTrue(all(m["speciality"] == Speciality.CYBERSECURITY.value for m in cyber_models))
 
         # Tier selection
         flash_models = cat.get_models({

@@ -56,3 +56,68 @@ test('import preserves snapshot observation dates, has no per-provider cap, and 
       .every((o) => o.lifecycle.status === 'UNCERTAIN'),
   );
 });
+
+test('import keeps historical verification targets when upstream removes an offering', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'byokit-verified-offering-'));
+  const source = join(dir, 'upstream.json');
+  const out = join(dir, 'out');
+  const reports = join(dir, 'verifications.json');
+  const model = {
+    id: 'gpt-6.1-sol',
+    name: 'Test model',
+    family: 'test-family',
+    modalities: { input: ['text'], output: ['text'] },
+  };
+  const offeringId = `openai/${model.id}`;
+  const provider = { name: 'OpenAI', models: { [model.id]: model } };
+  const report = {
+    ...JSON.parse(readFileSync('catalog/verification.example.json')),
+    offeringId,
+  };
+  writeFileSync(reports, JSON.stringify([report]));
+
+  const run = (providers) => {
+    writeFileSync(source, JSON.stringify({ providers, models: {} }));
+    return spawnSync(
+      'node',
+      [
+        'scripts/import-catalog.mjs',
+        source,
+        '--out',
+        out,
+        '--verifications',
+        reports,
+        '--observed-at',
+        '2026-10-13T00:00:00Z',
+      ],
+      { encoding: 'utf8' },
+    );
+  };
+  const imported = (providers) => {
+    const result = run(providers);
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(readFileSync(join(out, 'catalog.json')));
+  };
+  const listed = imported({ openai: provider });
+  const original = listed.offerings.find((o) => o.id === offeringId);
+  assert.ok(original.listingEvidence);
+  assert.ok(listed.presets.find((p) => p.id === 'official').offeringIds.includes(offeringId));
+
+  const removed = imported({});
+  const retained = removed.offerings.find((o) => o.id === offeringId);
+  assert.equal(retained.listingEvidence, undefined);
+  assert.equal(retained.lifecycleEvidence, undefined);
+  assert.equal(retained.modelId, original.modelId);
+  assert.ok(removed.providers.some((p) => p.id === 'openai'));
+  assert.ok(removed.models.some((m) => m.id === original.modelId));
+  assert.ok(removed.families.some((f) => f.id === model.family));
+  assert.ok(removed.presets.every((p) => !p.offeringIds?.includes(offeringId)));
+  assert.deepEqual(removed.verifications, [report]);
+  assert.deepEqual(imported({}), removed);
+  assert.deepEqual(imported({ openai: provider }), listed);
+
+  writeFileSync(reports, JSON.stringify([{ ...report, offeringId: 'openai/unknown' }]));
+  const invalid = run({ openai: provider });
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /Verification target is missing/);
+});

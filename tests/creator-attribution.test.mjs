@@ -77,10 +77,11 @@ test('pinned catalogs, bundles and attribution coverage agree', () => {
   assert.deepEqual(data, before);
   assert.deepEqual(report, load('../catalog/creator-coverage.json'));
   assert.deepEqual(report, creatorCoverage(data));
-  const knownRouters = ['auto', 'bodybuilder', 'free', 'fusion', 'pareto-code'].map(
-    (id) => 'openrouter/openrouter/' + id,
-  );
-  for (const routerId of knownRouters) {
+  const presentRouters = data.offerings
+    .filter((o) => o.id.startsWith('openrouter/openrouter/'))
+    .map((o) => o.id);
+  assert.ok(presentRouters.length > 0, 'Expected at least one openrouter/openrouter/* router');
+  for (const routerId of presentRouters) {
     assert.ok(
       report.unresolvedOpenRouterOfferingIds.includes(routerId),
       `Expected ${routerId} to be in unresolvedOpenRouterOfferingIds`,

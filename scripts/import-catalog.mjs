@@ -74,7 +74,12 @@ const number = (n) => (typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n
 const cleanDate = (d) => {
   if (typeof d !== 'string' || !d) return null;
   const match = d.trim().match(/^(\d{4}-\d{2}(?:-\d{2})?)/);
-  return match ? match[1] : null;
+  if (!match) return null;
+  const iso = match[1];
+  if (Number(iso.slice(0, 4)) < 1) return null;
+  const parsed = Date.parse(iso);
+  if (!Number.isFinite(parsed)) return null;
+  return new Date(parsed).toISOString().slice(0, iso.length) === iso ? iso : null;
 };
 for (const [id, p] of Object.entries(upstream).sort(([a], [b]) => a.localeCompare(b))) {
   const curation = overlay.providers[id] || { presets: [] };
@@ -306,7 +311,17 @@ const manual =
           presets: [],
         }
       : JSON.parse(await readFile(new URL('../catalog/manual.json', import.meta.url), 'utf8'));
-// Carry explicit evidence forward without refreshing its timestamp.
+const verificationIndex = args.indexOf('--verifications');
+const verificationFile =
+  verificationIndex >= 0
+    ? resolve(args[verificationIndex + 1])
+    : new URL('../catalog/verifications.json', import.meta.url);
+const verifications = JSON.parse(await readFile(verificationFile, 'utf8'));
+const verifiedOfferings = new Set(
+  Array.isArray(verifications) ? verifications.map((report) => report?.offeringId) : [],
+);
+const unlistedVerifiedOfferings = new Set();
+// Carry explicit lifecycle evidence and keep known targets of historical verification reports.
 for (const old of previous?.offerings || []) {
   if (manual.offerings?.some((o) => o.id === old.id)) continue;
   const current = catalog.offerings.find((o) => o.id === old.id);
@@ -316,25 +331,28 @@ for (const old of previous?.offerings || []) {
     old.lifecycleEvidence?.status === 'OUTDATED';
   if (current && explicit && old.lifecycleEvidence)
     current.lifecycleEvidence = old.lifecycleEvidence;
-  if (
-    !current &&
-    explicit &&
-    (old.status === 'deprecated' || old.lifecycleEvidence?.status === 'OUTDATED')
-  ) {
+  if (current) continue;
+  if (verifiedOfferings.has(old.id)) {
+    const { listingEvidence: _listing, ...unlisted } = old;
+    catalog.offerings.push(unlisted);
+    unlistedVerifiedOfferings.add(old.id);
+  } else if (old.status === 'deprecated' || old.lifecycleEvidence?.status === 'OUTDATED') {
     catalog.offerings.push(old);
-    for (const [collection, id] of [
-      ['providers', old.providerId],
-      ['models', old.modelId],
-    ]) {
-      if (
-        !catalog[collection].some((x) => x.id === id) &&
-        !manual[collection]?.some((x) => x.id === id)
-      )
-        catalog[collection].push(previous[collection].find((x) => x.id === id));
-    }
-    const model = previous.models.find((x) => x.id === old.modelId);
-    if (model?.familyId && !catalog.families.some((x) => x.id === model.familyId))
-      catalog.families.push(previous.families.find((x) => x.id === model.familyId));
+  } else {
+    continue;
+  }
+  const model = previous.models.find((x) => x.id === old.modelId);
+  for (const [collection, id] of [
+    ['providers', old.providerId],
+    ['models', old.modelId],
+    ['families', model?.familyId],
+  ]) {
+    if (
+      id &&
+      !catalog[collection].some((x) => x.id === id) &&
+      !manual[collection]?.some((x) => x.id === id)
+    )
+      catalog[collection].push(previous[collection].find((x) => x.id === id));
   }
 }
 catalog = mergeManualCatalog(catalog, manual);
@@ -410,6 +428,7 @@ for (const id of defaultRecommendedIds) {
   const o = catalog.offerings.find((o) => o.id === id);
   if (
     !o ||
+    unlistedVerifiedOfferings.has(id) ||
     o.status === 'deprecated' ||
     ['preview', 'experimental'].includes(getReleaseChannel(o)) ||
     !o.callSupport?.textGeneration
@@ -432,7 +451,13 @@ for (const pid of ['official-flagship', 'official']) {
     p.offeringIds = [];
     for (const id of flagships) {
       const o = catalog.offerings.find((o) => o.id === id);
-      if (!o || o.status === 'deprecated' || !o.callSupport?.textGeneration) continue;
+      if (
+        !o ||
+        unlistedVerifiedOfferings.has(id) ||
+        o.status === 'deprecated' ||
+        !o.callSupport?.textGeneration
+      )
+        continue;
       p.offeringIds.push(o.id);
       if (!p.providerIds.includes(o.providerId)) p.providerIds.push(o.providerId);
     }
@@ -447,12 +472,7 @@ for (const o of catalog.offerings)
     o,
     catalog.models.find((m) => m.id === o.modelId),
   );
-const verificationIndex = args.indexOf('--verifications');
-const verificationFile =
-  verificationIndex >= 0
-    ? resolve(args[verificationIndex + 1])
-    : new URL('../catalog/verifications.json', import.meta.url);
-catalog.verifications = JSON.parse(await readFile(verificationFile, 'utf8'));
+catalog.verifications = verifications;
 const creatorReport = enrichCatalogCreators(catalog);
 const errors = validateCatalog(catalog);
 if (errors.length) throw new Error(errors.join('; '));

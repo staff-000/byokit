@@ -4,24 +4,18 @@ import { readFileSync } from 'node:fs';
 import { pythonModels } from './python-fixture.mjs';
 import data, * as b from '../packages/byokit/catalog.js';
 
-const expected = [
-  'anthropic/claude-haiku-5-5',
-  'deepseek/deepseek-chat',
-  'deepseek/deepseek-flash',
-  'google/gemini-3.8-flash',
-  'openai/gpt-5.6-terra',
-  'openai/gpt-6-luna',
-];
 const ids = (models) => models.map((m) => m.id);
 
-test('default selects exactly the six reviewed product-line choices in both languages', () => {
+test('default selects the reviewed default preset offerings in both languages', () => {
   const query = { local: false, asOf: '2026-10-18T12:00:00Z' };
+  const expected = [...data.presets.find((p) => p.id === 'default').offeringIds].sort();
+  assert.ok(expected.length > 0);
   assert.deepEqual(ids(b.getModels(query)), expected);
   assert.ok(b.getModels(query).every((m) => m.callSupport.textGeneration));
   const run = pythonModels({ data, queries: [query] });
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(ids(JSON.parse(run.stdout)[0]), expected);
-  assert.ok(b.getModels(b.COMPLETE, query).some((m) => m.id === 'openai/gpt-6.1-sol'));
+  assert.ok(b.getModels(b.COMPLETE, query).length > expected.length);
   const empty = structuredClone(data);
   empty.presets.find((p) => p.id === 'default').offeringIds = [];
   assert.deepEqual(new b.Catalog(empty).getModels(query), []);

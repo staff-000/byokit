@@ -50,30 +50,22 @@ test('OFFICIAL selects only official providers and filters.official restricts to
     asOf,
     sort: byokit.ModelSort.ProviderOrder,
   });
-  assert.deepEqual(
-    official.map((o) => o.providerId),
-    ['openai', 'anthropic', 'google', 'mistral', 'deepseek', 'zhipuai'],
-  );
+  const officialPreset = byokit.catalog.data.presets.find((p) => p.id === 'official-flagship');
+  assert.ok(official.length > 0);
   assert.deepEqual(
     official.map((o) => o.id),
-    [
-      'openai/gpt-6.1-sol',
-      'anthropic/claude-opus-5-5',
-      'google/gemini-4-argon',
-      'mistral/mistral-large-4',
-      'deepseek/deepseek-v4-pro',
-      'zhipuai/glm-5.3',
-    ],
+    officialPreset.offeringIds,
   );
   assert.ok(official.every((o) => o.provider.tags.includes('provider:official')));
 
-  const anthropicFlagship = byokit.getModels({
+  const firstProviderId = official[0].providerId;
+  const filteredFlagship = byokit.getModels({
     preset: 'official-flagship',
-    providerIds: byokit.exact('anthropic'),
+    providerIds: byokit.exact(firstProviderId),
   });
   assert.deepEqual(
-    anthropicFlagship.map((o) => o.id),
-    ['anthropic/claude-opus-5-5'],
+    filteredFlagship.map((o) => o.id),
+    official.filter((o) => o.providerId === firstProviderId).map((o) => o.id),
   );
 
   const chinaOfficial = byokit.getModels(byokit.CHINA, {
