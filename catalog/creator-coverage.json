@@ -1,6 +1,6 @@
 {
-  "totalModels": 1994,
-  "attributedModels": 1567,
+  "totalModels": 1989,
+  "attributedModels": 1565,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abliteration-ai/abliterated-model",
@@ -222,9 +222,6 @@
     "nano-gpt/orca/orcacyber-ultra-1.0",
     "nano-gpt/orca/orcacyber-zero-1.0",
     "nano-gpt/orca/orcacyber-zero-1.5",
-    "nano-gpt/ornith-ai/ornith-1.5-122b",
-    "nano-gpt/ornith-ai/ornith-1.5-35b-a3b",
-    "nano-gpt/ornith-ai/ornith-1.5-35b-a3b:thinking",
     "nano-gpt/pokee-isaac",
     "nano-gpt/pqhaz/DeepSeek-V4.1-Flash-1017-heretic",
     "nano-gpt/pqhaz/DeepSeek-V4.1-Flash-1017-heretic:thinking",
