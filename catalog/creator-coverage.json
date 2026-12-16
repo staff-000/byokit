@@ -1,6 +1,6 @@
 {
-  "totalModels": 1988,
-  "attributedModels": 1569,
+  "totalModels": 1995,
+  "attributedModels": 1574,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abliteration-ai/abliterated-model",
@@ -159,6 +159,8 @@
     "nano-gpt/claw-medium",
     "nano-gpt/coralbricks/deepseek-v4.1-flash-abliterated",
     "nano-gpt/creekside/qwen4-35b-a3b-uncensored",
+    "nano-gpt/dealignai/deepseek-v4.1-flash-1214-uncensored",
+    "nano-gpt/dealignai/deepseek-v4.1-flash-1214-uncensored:thinking",
     "nano-gpt/dealignai/qwen4-35b-a3b-abliterated",
     "nano-gpt/failspy/Meta-Llama-3-70B-Instruct-abliterated-v3.5",
     "nano-gpt/fastgpt",
