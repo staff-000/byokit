@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "2026-12-17T09-26-05-221Z",
-  "startedAt": "2026-12-17T09:24:50.204Z",
-  "completedAt": "2026-12-17T09:26:05.221Z",
-  "commit": "99422d1151941e48f20cc251b098817b007b7c15",
+  "id": "2026-12-17T19-37-13-457Z",
+  "startedAt": "2026-12-17T19:35:53.960Z",
+  "completedAt": "2026-12-17T19:37:13.457Z",
+  "commit": "8a9aa0cea215968402b89064c629d900ae40c349",
   "sourceDirty": true,
-  "sourceDigest": "f3a96c49d109628ec130161a0db983d11f612fb18310714f808cf98b64a31695",
+  "sourceDigest": "79d22f1613dcf47b593a2825009a79d4d55bd8c0598877a84a57476715a1266e",
   "platform": "linux",
   "architecture": "x64",
   "nodeVersion": "v22.23.5",
@@ -54,13 +54,13 @@
         "tests/website-inference.test.mjs"
       ],
       "status": "passed",
-      "durationMs": 61391,
+      "durationMs": 65134,
       "exitCode": 0,
       "tests": {
         "total": 219,
         "passed": 219
       },
-      "outputSha256": "97bd2bbf4c1bb85a1eff2428d706e1f2f3cd93bf529629da0b7f9aff1cf057d3"
+      "outputSha256": "2c375cb4f351e5fe6a9cc11e48b2a5ff2fd777c35803c4c73fe053f1c3d5dee2"
     },
     {
       "id": "python",
@@ -75,13 +75,13 @@
         "-v"
       ],
       "status": "passed",
-      "durationMs": 1477,
+      "durationMs": 1802,
       "exitCode": 0,
       "tests": {
         "total": 56,
         "passed": 56
       },
-      "outputSha256": "91d6f972f55556d8c474a4bff002726a392f686a92a6c0db7f0c60f5ff94fa47"
+      "outputSha256": "13a045bb9f130c018d8eeadd971475d4a231931e0d53e9914141430f6c8903be"
     },
     {
       "id": "typescript",
@@ -92,7 +92,7 @@
         "typecheck"
       ],
       "status": "passed",
-      "durationMs": 603,
+      "durationMs": 582,
       "exitCode": 0,
       "outputSha256": "20ad3205f46932879758004535a5aba77bf7c8d25e22e9493599c500848da82c"
     },
@@ -105,7 +105,7 @@
         "typecheck:python"
       ],
       "status": "passed",
-      "durationMs": 733,
+      "durationMs": 705,
       "exitCode": 0,
       "outputSha256": "50875fbf249ab2a2bbaa21882639c396de0cdd3f71b8d3370f87276a99e1715b"
     },
@@ -118,9 +118,9 @@
         "check"
       ],
       "status": "passed",
-      "durationMs": 1132,
+      "durationMs": 1091,
       "exitCode": 0,
-      "outputSha256": "ccdbd6e82737f7d6a91c3f212ce263b2cf43c65a54e3283631055d94a2273ef9"
+      "outputSha256": "17de270d2d4aa48f44a5058d0453cf3a34004b2c9371535a1a10ccf5b3bbb8b6"
     },
     {
       "id": "budget",
@@ -131,7 +131,7 @@
         "check:budget"
       ],
       "status": "passed",
-      "durationMs": 630,
+      "durationMs": 639,
       "exitCode": 0,
       "outputSha256": "bb4677ce724140bc15d10bed22b57aebba4c69c039ee61eabdbf5f0e7f2f4a6b"
     },
@@ -144,9 +144,9 @@
         "build"
       ],
       "status": "passed",
-      "durationMs": 1194,
+      "durationMs": 1131,
       "exitCode": 0,
-      "outputSha256": "25e601bec0f6f03e65e183124c33ad1d291e13d38c95797276dca81a4e28e9d5"
+      "outputSha256": "c7be15e3b4d451b123e1b414164fbfde1c3a5d87f52f635d81c4b0266280bbac"
     },
     {
       "id": "website-build",
@@ -157,9 +157,9 @@
         "site:build"
       ],
       "status": "passed",
-      "durationMs": 7693,
+      "durationMs": 8263,
       "exitCode": 0,
-      "outputSha256": "0af8b6f1983e6f366842449618bef27dbc27b52c4570285f8e26d35e46e0db94"
+      "outputSha256": "32a38e2b0d9c5b22678b2c3245e12ced55384bc87f2f1abe5575dbc6da6b5382"
     },
     {
       "id": "website-browser",
