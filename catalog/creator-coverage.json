@@ -1,6 +1,6 @@
 {
   "totalModels": 1993,
-  "attributedModels": 1576,
+  "attributedModels": 1575,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -114,6 +114,7 @@
     "llmgateway/ergo-1.0-abliterated",
     "llmgateway/fugu-ultra-v2.0",
     "llmgateway/hy-mt2-plus",
+    "llmgateway/intellect-4",
     "llmgateway/reka-edge-2603",
     "llmtr/magibu-11b-v8",
     "llmtr/medgemma-4b",
