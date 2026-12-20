@@ -1,5 +1,5 @@
 {
-  "totalModels": 1992,
+  "totalModels": 1993,
   "attributedModels": 1576,
   "unresolvedModelIds": [
     "abacus/route-llm",
@@ -145,6 +145,7 @@
     "nano-gpt/abliteration-ai/abliterated-model",
     "nano-gpt/abliteration-ai/abliterated-model-large",
     "nano-gpt/abliteration-ai/abliterated-model-large-flash",
+    "nano-gpt/abliteration-ai/abliterated-model-large-flash-v2",
     "nano-gpt/abliteration-ai/abliterated-model-large-v2",
     "nano-gpt/astorias/kimi-k3.1-pro-uncensored",
     "nano-gpt/auto-model",
