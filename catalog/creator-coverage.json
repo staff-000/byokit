@@ -1,6 +1,6 @@
 {
-  "totalModels": 1997,
-  "attributedModels": 1578,
+  "totalModels": 2006,
+  "attributedModels": 1585,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -79,9 +79,11 @@
     "kilo/openrouter/free",
     "kilo/openrouter/pareto-code",
     "kilo/stealth/glyph-cluster",
+    "kilo/subquadratic/subq-savant-1.5",
     "klokintegration/Kloker",
     "klokintegration/Kloker-Integration-Architect",
     "klokintegration/Kloker-Integration-Developer",
+    "kwaipilot/kat-coder-v2.5-dev",
     "langchain/raven-1",
     "levanto/levanto-sage-2",
     "lightonai/lightonocr-2-1b",
@@ -114,7 +116,6 @@
     "llmgateway/ergo-1.0-abliterated",
     "llmgateway/fugu-ultra-v2.0",
     "llmgateway/hy-mt2-plus",
-    "llmgateway/intellect-4",
     "llmgateway/reka-edge-2603",
     "llmtr/magibu-11b-v8",
     "llmtr/medgemma-4b",
@@ -177,7 +178,6 @@
     "nano-gpt/huihui-ai/Qwen2.5-32B-Instruct-abliterated",
     "nano-gpt/hyperresearch/ousia-1",
     "nano-gpt/inflatebot/MN-12B-Mag-Mell-R1",
-    "nano-gpt/jcartu/deepseek-v4.1-flash-1017-abliterated-lossless-csf",
     "nano-gpt/lyber/deepseek-v4.1-flash-1214-abliterated",
     "nano-gpt/lyber/deepseek-v4.1-flash-1214-abliterated:thinking",
     "nano-gpt/lyber/ergo-abliterated",
@@ -263,6 +263,7 @@
     "openrouter/openrouter/free",
     "openrouter/openrouter/fusion",
     "openrouter/openrouter/pareto-code",
+    "openrouter/subquadratic/subq-savant-1.5",
     "orcarouter/orcarouter/auto",
     "orcarouter/orcarouter/free",
     "orcarouter/orcarouter/fusion",
@@ -393,6 +394,7 @@
     "vercel/spacexai/grok-4.20-reasoning-beta",
     "vercel/spacexai/grok-stt",
     "vercel/stealth/glyph-cluster",
+    "vercel/subquadratic/subq-savant-1.5",
     "vercel/topaz/proteus",
     "vercel/topaz/starlight-precise-2.6",
     "vercel/topaz/wonder-3.5",
@@ -434,6 +436,7 @@
     "openrouter/openrouter/free",
     "openrouter/openrouter/fusion",
     "openrouter/openrouter/pareto-code",
-    "openrouter/radixark/daisyrose-27b"
+    "openrouter/radixark/daisyrose-27b",
+    "openrouter/subquadratic/subq-savant-1.5"
   ]
 }
