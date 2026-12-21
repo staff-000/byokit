@@ -1,6 +1,6 @@
 {
-  "totalModels": 1993,
-  "attributedModels": 1575,
+  "totalModels": 1997,
+  "attributedModels": 1578,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -415,6 +415,7 @@
     "voyageai/voyage-4",
     "voyageai/voyage-4-large",
     "voyageai/voyage-4-lite",
+    "xiaofengalg/mechvl-4b-rl",
     "xpersona/xpersona-frieren-coder",
     "zeldoc/zdev",
     "zenmux/volcengine/doubao-seed-code",
