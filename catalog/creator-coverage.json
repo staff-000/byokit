@@ -1,6 +1,6 @@
 {
-  "totalModels": 2006,
-  "attributedModels": 1585,
+  "totalModels": 2009,
+  "attributedModels": 1587,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -178,6 +178,7 @@
     "nano-gpt/huihui-ai/Qwen2.5-32B-Instruct-abliterated",
     "nano-gpt/hyperresearch/ousia-1",
     "nano-gpt/inflatebot/MN-12B-Mag-Mell-R1",
+    "nano-gpt/jcartu/deepseek-v4.1-flash-1017-abliterated-lossless-csf",
     "nano-gpt/lyber/deepseek-v4.1-flash-1214-abliterated",
     "nano-gpt/lyber/deepseek-v4.1-flash-1214-abliterated:thinking",
     "nano-gpt/lyber/ergo-abliterated",
@@ -437,6 +438,7 @@
     "openrouter/openrouter/fusion",
     "openrouter/openrouter/pareto-code",
     "openrouter/radixark/daisyrose-27b",
-    "openrouter/subquadratic/subq-savant-1.5"
+    "openrouter/subquadratic/subq-savant-1.5",
+    "openrouter/subquadratic/subq-snap-1.3"
   ]
 }
