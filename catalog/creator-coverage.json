@@ -1,5 +1,5 @@
 {
-  "totalModels": 2011,
+  "totalModels": 2013,
   "attributedModels": 1586,
   "unresolvedModelIds": [
     "abacus/route-llm",
@@ -91,6 +91,7 @@
     "llmgateway-providers/azure/grok-4-3",
     "llmgateway-providers/canopywave/deepseek-v4.1-flash-latest",
     "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-1214-abliterated",
+    "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-1214-uncensored",
     "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-latest",
     "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-uncensored",
     "llmgateway-providers/consensusprotocol/glm-5.3-flash-cybersecurity",
@@ -108,7 +109,6 @@
     "llmgateway-providers/quiver/arrow-2.5-telos",
     "llmgateway-providers/reka-ai/deepseek-v4.1-flash-latest",
     "llmgateway-providers/reka-ai/reka-edge-2603",
-    "llmgateway-providers/runpod/kimi-k3.1-pro-highspeed",
     "llmgateway-providers/runware/deepseek-v4.1-flash-latest",
     "llmgateway-providers/scx-ai-gp/deepseek-v4.1-flash-latest",
     "llmgateway-providers/scx-ai-gp/kimi-k3.1-pro-highspeed",
@@ -152,6 +152,7 @@
     "nano-gpt/abliteration-ai/abliterated-model-large-flash",
     "nano-gpt/abliteration-ai/abliterated-model-large-flash-v2",
     "nano-gpt/abliteration-ai/abliterated-model-large-v2",
+    "nano-gpt/abliteration-ai/arlen-1",
     "nano-gpt/arnict/deepseek-v4.1-flash-1214-uncensored",
     "nano-gpt/arnict/deepseek-v4.1-flash-1214-uncensored:thinking",
     "nano-gpt/astorias/kimi-k3.1-pro-uncensored",
@@ -343,6 +344,7 @@
     "venice/abliteration-abliterated-model-large-v2",
     "venice/aion-labs-aion-3-5",
     "venice/aion-labs-aion-3-5-mini",
+    "venice/arlen-1",
     "venice/nvidia-nemotron-3-5-lightning-30b-a3b",
     "venice/obliteratus-kimi-k3-1-pro",
     "venice/olafangensan-glm-4.7-flash-heretic",
