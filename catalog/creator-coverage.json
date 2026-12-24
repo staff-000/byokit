@@ -1,6 +1,6 @@
 {
-  "totalModels": 2018,
-  "attributedModels": 1589,
+  "totalModels": 2017,
+  "attributedModels": 1588,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -234,6 +234,7 @@
     "nano-gpt/shisa-ai/shisa-v2.1-llama3.3-70b",
     "nano-gpt/synth-2.5-flash",
     "nano-gpt/synth-2.5-pro",
+    "nano-gpt/uncensoredlabs/mistral-5-nano-abliterated",
     "nano-gpt/universal-summarizer",
     "nano-gpt/xtools-at/deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
     "nano-gpt/yetalabs/kimi-k3.1-pro-abliterated",
@@ -345,7 +346,6 @@
     "venice/abliteration-abliterated-model-large-v2",
     "venice/aion-labs-aion-3-5",
     "venice/aion-labs-aion-3-5-mini",
-    "venice/arlen-1",
     "venice/nvidia-nemotron-3-5-lightning-30b-a3b",
     "venice/obliteratus-kimi-k3-1-pro",
     "venice/olafangensan-glm-4.7-flash-heretic",
