@@ -1,6 +1,6 @@
 {
-  "totalModels": 2013,
-  "attributedModels": 1586,
+  "totalModels": 2018,
+  "attributedModels": 1589,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -211,6 +211,7 @@
     "nano-gpt/orca/orcacyber-flash-1.0:thinking",
     "nano-gpt/orca/orcacyber-glm-5.3",
     "nano-gpt/orca/orcacyber-glm-5.3-flash",
+    "nano-gpt/orca/orcacyber-glm-5.4",
     "nano-gpt/orca/orcacyber-hy4",
     "nano-gpt/orca/orcacyber-hy4-flash",
     "nano-gpt/orca/orcacyber-inkling-2-mini",
@@ -404,6 +405,7 @@
     "vercel/topaz/proteus",
     "vercel/topaz/starlight-precise-2.6",
     "vercel/topaz/wonder-3.5",
+    "vercel/vercel/auto",
     "vercel/voyage/voyage-3-large",
     "vercel/voyage/voyage-3.5",
     "vercel/voyage/voyage-3.5-lite",
