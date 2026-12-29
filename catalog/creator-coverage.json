@@ -1,6 +1,6 @@
 {
-  "totalModels": 2028,
-  "attributedModels": 1590,
+  "totalModels": 2024,
+  "attributedModels": 1587,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -119,7 +119,6 @@
     "llmgateway/arrow-2.5",
     "llmgateway/arrow-2.5-telos",
     "llmgateway/custom",
-    "llmgateway/ergo-1.0-abliterated",
     "llmgateway/fugu-ultra-v2.0",
     "llmgateway/hy-mt2-plus",
     "llmgateway/reka-edge-2603",
