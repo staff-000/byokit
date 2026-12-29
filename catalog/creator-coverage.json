@@ -1,6 +1,6 @@
 {
-  "totalModels": 2023,
-  "attributedModels": 1586,
+  "totalModels": 2027,
+  "attributedModels": 1587,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -19,6 +19,7 @@
     "aistupidlevel/auto-value-coding",
     "aistupidlevel/auto-value-reasoning",
     "aistupidlevel/auto-value-tooling",
+    "aleph-alpha/bienenelfe-1",
     "aleph-alpha/kolibri-1",
     "alibaba-cn/moonshot-kimi-k2-instruct",
     "alibaba-token-plan-cn/happyhorse-1.1-i2v",
@@ -103,7 +104,9 @@
     "llmgateway-providers/flexai/deepseek-v4.1-flash-latest",
     "llmgateway-providers/google-ai-studio/gemini-pro-latest",
     "llmgateway-providers/greenference/qwen3-14b",
+    "llmgateway-providers/inference.net/deepseek-v4.1-flash-1214-cyber",
     "llmgateway-providers/inference.net/deepseek-v4.1-flash-cyber",
+    "llmgateway-providers/inference.net/deepseek-v4.1-flash-cyber-latest",
     "llmgateway-providers/inference.net/deepseek-v4.1-flash-latest",
     "llmgateway-providers/inference.net/kimi-k3.1-pro-cyber",
     "llmgateway-providers/novita/kimi-k2",
