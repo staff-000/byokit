@@ -1,6 +1,6 @@
 {
-  "totalModels": 2024,
-  "attributedModels": 1587,
+  "totalModels": 2023,
+  "attributedModels": 1586,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
