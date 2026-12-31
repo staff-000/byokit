@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "https://models.dev/catalog.json?type=all",
-  "sha256": "85a9267e153d36844da35b12227006c2ec79e073681068780a2abcbe654d9d37",
+  "sha256": "e0ed027a389e5461e14bd426194e53ffe0a4f6c429128f34b4fa4e0cb8c2def8",
   "overlaySha256": "d1175f47e75b0485a6f0118ac4efc6bd83a57fc4ae611d3261c4c62e42fd3b80",
   "manualSha256": "9fcf04c902b4dfe00f1abcc309f297eb469bf4ed56bec733ab53c552e33b40ef",
   "verificationsSha256": "824768900245701b9874fcd71b5a531bdcf89b7be08b504ced5f18fdfb66bf1f",
   "recommendationsSha256": "c83340558739e7019ee62d5ca35f9c463228c672962915fd38f657827c863661",
-  "observedAt": "2026-12-30T21:07:14Z",
-  "generatedAt": "2026-12-30"
+  "observedAt": "2026-12-31T10:22:52Z",
+  "generatedAt": "2026-12-31"
 }

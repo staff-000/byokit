@@ -1,6 +1,6 @@
 {
-  "totalModels": 2044,
-  "attributedModels": 1588,
+  "totalModels": 2046,
+  "attributedModels": 1589,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -174,7 +174,6 @@
     "nano-gpt/creekside/qwen4-35b-a3b-uncensored",
     "nano-gpt/dealignai/deepseek-v4.1-flash-1214-uncensored",
     "nano-gpt/dealignai/deepseek-v4.1-flash-1214-uncensored:thinking",
-    "nano-gpt/dealignai/qwen4-35b-a3b-abliterated",
     "nano-gpt/failspy/Meta-Llama-3-70B-Instruct-abliterated-v3.5",
     "nano-gpt/fastgpt",
     "nano-gpt/hauhaucs/qwen3.6-35b-a3b-uncensored-hauhaucs-aggressive",
@@ -208,6 +207,8 @@
     "nano-gpt/mindlab/macaron-v1.1-venti-max",
     "nano-gpt/mindlab/macaron-v1.1-venti-ultra",
     "nano-gpt/mlabonne/NeuralDaredevil-8B-abliterated",
+    "nano-gpt/mrfakename/deepseek-v4.1-flash-1214-abliterated",
+    "nano-gpt/mrfakename/deepseek-v4.1-flash-1214-abliterated:thinking",
     "nano-gpt/nano-gpt-help",
     "nano-gpt/nanogpt/coding-router",
     "nano-gpt/nanogpt/coding-router:high",
