@@ -1,6 +1,6 @@
 {
-  "totalModels": 2046,
-  "attributedModels": 1589,
+  "totalModels": 2048,
+  "attributedModels": 1590,
   "unresolvedModelIds": [
     "abacus/route-llm",
     "abacusai/smaug-flash",
@@ -20,6 +20,7 @@
     "aistupidlevel/auto-value-reasoning",
     "aistupidlevel/auto-value-tooling",
     "aleph-alpha/bienenelfe-1",
+    "aleph-alpha/bienenelfe-1.1",
     "aleph-alpha/kolibri-1",
     "alibaba-cn/moonshot-kimi-k2-instruct",
     "alibaba-token-plan-cn/happyhorse-1.1-i2v",
