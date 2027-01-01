@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "2027-01-01T21-39-03-228Z",
+  "startedAt": "2027-01-01T21:37:36.714Z",
+  "completedAt": "2027-01-01T21:39:03.228Z",
+  "commit": "c182172a3ab052369db76ca2ecb7379ea0517846",
+  "sourceDirty": true,
+  "sourceDigest": "3a00c3655e4155cc9838c468a864e4b2f1e29937a22b47b8eae08fdfe659e84a",
+  "platform": "linux",
+  "architecture": "x64",
+  "nodeVersion": "v22.24.0",
+  "checks": [
+    {
+      "id": "javascript",
+      "name": "JavaScript tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "tests/batch-publication.test.mjs",
+        "tests/batch-verification.test.mjs",
+        "tests/call.test.mjs",
+        "tests/catalog-coverage.test.mjs",
+        "tests/cli.test.mjs",
+        "tests/conformance.test.mjs",
+        "tests/contributor-badges.test.mjs",
+        "tests/core.test.mjs",
+        "tests/creator-attribution.test.mjs",
+        "tests/creator-selection.test.mjs",
+        "tests/credential-security.test.mjs",
+        "tests/enums.test.mjs",
+        "tests/import-lifecycle.test.mjs",
+        "tests/local.test.mjs",
+        "tests/nightly-catalog.test.mjs",
+        "tests/playground.test.mjs",
+        "tests/product-integration.test.mjs",
+        "tests/publication-errors.test.mjs",
+        "tests/publication.test.mjs",
+        "tests/query.test.mjs",
+        "tests/readme-examples.test.mjs",
+        "tests/release-input-security.test.mjs",
+        "tests/request-examples.test.mjs",
+        "tests/schema.test.mjs",
+        "tests/sdk.test.mjs",
+        "tests/selection-regressions.test.mjs",
+        "tests/signals.test.mjs",
+        "tests/simple-api.test.mjs",
+        "tests/sort-custom.test.mjs",
+        "tests/speed-measurements.test.mjs",
+        "tests/ui.test.mjs",
+        "tests/verification-outcomes.test.mjs",
+        "tests/verification-page.test.mjs",
+        "tests/website-catalog.test.mjs",
+        "tests/website-inference.test.mjs"
+      ],
+      "status": "passed",
+      "durationMs": 71068,
+      "exitCode": 0,
+      "tests": {
+        "total": 219,
+        "passed": 219
+      },
+      "outputSha256": "d9e9bcc50a31f9dd24d6763e3fd971a3d93b35caaa084bae89e9c7d34eb909ac"
+    },
+    {
+      "id": "python",
+      "name": "Python tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "packages/python/tests",
+        "-v"
+      ],
+      "status": "passed",
+      "durationMs": 1894,
+      "exitCode": 0,
+      "tests": {
+        "total": 56,
+        "passed": 56
+      },
+      "outputSha256": "510e5966597719dc1ac7918866b63ae11084fd91e7be988b6b86584db187adf0"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "passed",
+      "durationMs": 590,
+      "exitCode": 0,
+      "outputSha256": "606fd01598998d0f386fca99c4baa948af5390202c033ec9858f91172b99b52c"
+    },
+    {
+      "id": "python-types",
+      "name": "Python types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck:python"
+      ],
+      "status": "passed",
+      "durationMs": 718,
+      "exitCode": 0,
+      "outputSha256": "aa639342b210154930b51f943883eac886b2c6db6d646d3f0f6dc53335d00e04"
+    },
+    {
+      "id": "catalog",
+      "name": "Catalog and budget check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "status": "passed",
+      "durationMs": 1187,
+      "exitCode": 0,
+      "outputSha256": "a3a29f49df6323cd036b70b2ca64f780fadf14ee3b74f9b1b590a02f9f9d035f"
+    },
+    {
+      "id": "budget",
+      "name": "Strict task budget check",
+      "command": [
+        "npm",
+        "run",
+        "check:budget"
+      ],
+      "status": "passed",
+      "durationMs": 698,
+      "exitCode": 0,
+      "outputSha256": "4a97b71e89277b5176bc7d0fda922f0219a3053440e23bb4c36bd8cec1f57ad0"
+    },
+    {
+      "id": "sample-build",
+      "name": "Sample catalog build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "passed",
+      "durationMs": 1238,
+      "exitCode": 0,
+      "outputSha256": "9688cf80e14127d2c54d267abf254ac8683cb04f0c591ae7d3888bd5bfc1e531"
+    },
+    {
+      "id": "website-build",
+      "name": "Static website build",
+      "command": [
+        "npm",
+        "run",
+        "site:build"
+      ],
+      "status": "passed",
+      "durationMs": 8947,
+      "exitCode": 0,
+      "outputSha256": "ecfad93ef52c3dd729bf53611beb317289def3d0051d74d9ec375e282197383f"
+    },
+    {
+      "id": "website-browser",
+      "name": "Website Chrome smoke",
+      "command": [
+        "node",
+        "scripts/site-smoke.mjs"
+      ],
+      "status": "not-run",
+      "durationMs": 0,
+      "exitCode": null
+    }
+  ]
+}
